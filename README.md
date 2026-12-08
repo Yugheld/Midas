@@ -59,7 +59,6 @@ Every conversation was published to a public website, with the internal spec rem
 ├── website/               # Public front end (HTML/CSS/JS)
 ├── products/              # Product generators + generated templates/mockups
 ├── branding/              # Banner & profile-picture generators
-├── docs/articles/         # Drafts of the launch article
 ├── sessions/              # Development logs from each work session
 └── archive/               # Earlier backups kept for reference
 ```
