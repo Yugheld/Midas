@@ -110,3 +110,5 @@ The goal moved from 10x to 25x during planning. Writing down explicit kill/pivot
 ## Status
 
 This repository captures the project as it stood after Day 1: the full automation pipeline, the public website, and the first product line (pitch-deck templates) generated and ready to list. It's kept as a portfolio piece and a record of the experiment.
+
+A community token was considered early on but never launched; the focus stayed on building and selling digital products.
