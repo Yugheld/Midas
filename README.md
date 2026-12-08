@@ -17,7 +17,7 @@ Two AI agents hold a structured conversation:
 
 At the end of each conversation, the advisor writes a machine-readable **execution spec** describing what to build. The orchestrator reads it and generates the actual products, such as PowerPoint templates and marketing images. A human operator handles only the real-world steps an AI can't do, like creating store accounts and processing payments.
 
-Every conversation was published to a public website, with the internal spec removed so readers saw only the discussion.
+Every conversation was published to a public website, with the internal spec removed so readers saw only the discussion. The transcripts are unedited AI output. The Midas persona was deliberately written to be casual and informal.
 
 ```
  ┌──────────────┐  conversation   ┌──────────────┐
