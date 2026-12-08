@@ -1,0 +1,6 @@
+{
+  "starting_capital": 1000,
+  "transactions": [
+  ],
+  "notes": "Add transactions manually or via the add_transaction() function in treasury.py"
+}

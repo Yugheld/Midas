@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MIDAS PFP - Hooded Figure</title>
+    <style>
+        body {
+            background: #0d0d0d;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: white;
+        }
+        canvas {
+            border-radius: 16px;
+            box-shadow: 0 0 40px rgba(212, 175, 55, 0.3);
+        }
+        h1 {
+            color: #d4af37;
+            margin-bottom: 20px;
+        }
+        .buttons {
+            margin-top: 20px;
+            display: flex;
+            gap: 10px;
+        }
+        button {
+            background: linear-gradient(135deg, #d4af37, #b8960c);
+            color: #0d0d0d;
+            border: none;
+            padding: 12px 24px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 8px;
+        }
+        button:hover {
+            transform: scale(1.05);
+        }
+        .instructions {
+            margin-top: 15px;
+            color: #666;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <h1>MIDAS</h1>
+    <canvas id="canvas" width="500" height="500"></canvas>
+    <div class="buttons">
+        <button onclick="regenerate()">Regenerate</button>
+        <button onclick="download()">Download PNG</button>
+    </div>
+    <p class="instructions">Click regenerate for particle variations</p>
+
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        const size = 500;
+        const cx = size / 2;
+        const cy = size / 2;
+
+        function draw() {
+            // Background - dark with subtle purple gradient
+            const bgGrad = ctx.createRadialGradient(cx, cy - 50, 0, cx, cy, 350);
+            bgGrad.addColorStop(0, '#1a1025');
+            bgGrad.addColorStop(0.5, '#0f0a15');
+            bgGrad.addColorStop(1, '#050208');
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, size, size);
+
+            // Ambient glow behind figure
+            const ambientGlow = ctx.createRadialGradient(cx, cy + 30, 0, cx, cy + 30, 200);
+            ambientGlow.addColorStop(0, 'rgba(212, 175, 55, 0.15)');
+            ambientGlow.addColorStop(0.5, 'rgba(212, 175, 55, 0.05)');
+            ambientGlow.addColorStop(1, 'rgba(212, 175, 55, 0)');
+            ctx.fillStyle = ambientGlow;
+            ctx.fillRect(0, 0, size, size);
+
+            // Floating gold particles
+            for (let i = 0; i < 40; i++) {
+                const px = Math.random() * size;
+                const py = Math.random() * size;
+                const pSize = 1 + Math.random() * 3;
+                const alpha = 0.2 + Math.random() * 0.5;
+
+                ctx.beginPath();
+                ctx.arc(px, py, pSize, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(212, 175, 55, ${alpha})`;
+                ctx.fill();
+            }
+
+            // Hood/cloak outer shape
+            ctx.beginPath();
+            ctx.moveTo(cx, 60); // Top of hood
+
+            // Hood curves
+            ctx.bezierCurveTo(cx - 140, 80, cx - 180, 200, cx - 170, 320);
+            ctx.bezierCurveTo(cx - 160, 400, cx - 120, 480, cx - 100, size);
+            ctx.lineTo(cx + 100, size);
+            ctx.bezierCurveTo(cx + 120, 480, cx + 160, 400, cx + 170, 320);
+            ctx.bezierCurveTo(cx + 180, 200, cx + 140, 80, cx, 60);
+
+            // Hood gradient - visible with gold hints
+            const hoodGrad = ctx.createLinearGradient(cx - 170, 0, cx + 170, 0);
+            hoodGrad.addColorStop(0, '#1a1a1a');
+            hoodGrad.addColorStop(0.15, '#2d2520');
+            hoodGrad.addColorStop(0.3, '#3d352a');
+            hoodGrad.addColorStop(0.5, '#453d30');
+            hoodGrad.addColorStop(0.7, '#3d352a');
+            hoodGrad.addColorStop(0.85, '#2d2520');
+            hoodGrad.addColorStop(1, '#1a1a1a');
+            ctx.fillStyle = hoodGrad;
+            ctx.fill();
+
+            // Hood inner shadow/depth
+            ctx.beginPath();
+            ctx.moveTo(cx, 90);
+            ctx.bezierCurveTo(cx - 100, 110, cx - 130, 200, cx - 120, 300);
+            ctx.bezierCurveTo(cx - 110, 380, cx - 80, 450, cx, 480);
+            ctx.bezierCurveTo(cx + 80, 450, cx + 110, 380, cx + 120, 300);
+            ctx.bezierCurveTo(cx + 130, 200, cx + 100, 110, cx, 90);
+
+            const innerGrad = ctx.createRadialGradient(cx, 250, 0, cx, 250, 150);
+            innerGrad.addColorStop(0, '#15100d');
+            innerGrad.addColorStop(1, '#0a0708');
+            ctx.fillStyle = innerGrad;
+            ctx.fill();
+
+            // Hood highlight/folds
+            ctx.beginPath();
+            ctx.moveTo(cx - 60, 100);
+            ctx.bezierCurveTo(cx - 80, 150, cx - 90, 220, cx - 85, 280);
+            ctx.strokeStyle = 'rgba(100, 90, 70, 0.5)';
+            ctx.lineWidth = 8;
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(cx + 60, 100);
+            ctx.bezierCurveTo(cx + 80, 150, cx + 90, 220, cx + 85, 280);
+            ctx.stroke();
+
+            // Face shadow area
+            ctx.beginPath();
+            ctx.ellipse(cx, 240, 70, 90, 0, 0, Math.PI * 2);
+            ctx.fillStyle = '#080506';
+            ctx.fill();
+
+            // Golden mask - lower face
+            ctx.beginPath();
+            ctx.moveTo(cx - 55, 230);
+            ctx.bezierCurveTo(cx - 60, 280, cx - 50, 320, cx, 340);
+            ctx.bezierCurveTo(cx + 50, 320, cx + 60, 280, cx + 55, 230);
+            ctx.bezierCurveTo(cx + 40, 240, cx - 40, 240, cx - 55, 230);
+
+            const maskGrad = ctx.createLinearGradient(cx - 60, 230, cx + 60, 340);
+            maskGrad.addColorStop(0, '#d4af37');
+            maskGrad.addColorStop(0.3, '#f4cf57');
+            maskGrad.addColorStop(0.5, '#d4af37');
+            maskGrad.addColorStop(0.7, '#b8960c');
+            maskGrad.addColorStop(1, '#8a7209');
+            ctx.fillStyle = maskGrad;
+            ctx.fill();
+
+            // Mask detail lines
+            ctx.strokeStyle = 'rgba(138, 114, 9, 0.5)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(cx, 250);
+            ctx.lineTo(cx, 330);
+            ctx.stroke();
+
+            // Mask cheek lines
+            ctx.beginPath();
+            ctx.moveTo(cx - 30, 260);
+            ctx.bezierCurveTo(cx - 35, 290, cx - 25, 310, cx - 15, 320);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(cx + 30, 260);
+            ctx.bezierCurveTo(cx + 35, 290, cx + 25, 310, cx + 15, 320);
+            ctx.stroke();
+
+            // Eyes area - dark sockets
+            ctx.beginPath();
+            ctx.ellipse(cx - 28, 200, 22, 16, -0.1, 0, Math.PI * 2);
+            ctx.fillStyle = '#000';
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.ellipse(cx + 28, 200, 22, 16, 0.1, 0, Math.PI * 2);
+            ctx.fillStyle = '#000';
+            ctx.fill();
+
+            // Glowing eye - right eye (left from viewer)
+            const eyeGlow = ctx.createRadialGradient(cx + 28, 200, 0, cx + 28, 200, 25);
+            eyeGlow.addColorStop(0, 'rgba(255, 215, 0, 1)');
+            eyeGlow.addColorStop(0.3, 'rgba(255, 180, 0, 0.8)');
+            eyeGlow.addColorStop(0.6, 'rgba(212, 175, 55, 0.4)');
+            eyeGlow.addColorStop(1, 'rgba(212, 175, 55, 0)');
+            ctx.fillStyle = eyeGlow;
+            ctx.beginPath();
+            ctx.arc(cx + 28, 200, 25, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Eye core
+            ctx.beginPath();
+            ctx.ellipse(cx + 28, 200, 10, 8, 0, 0, Math.PI * 2);
+            ctx.fillStyle = '#ffd700';
+            ctx.fill();
+
+            // Eye bright center
+            ctx.beginPath();
+            ctx.arc(cx + 28, 198, 4, 0, Math.PI * 2);
+            ctx.fillStyle = '#fff';
+            ctx.fill();
+
+            // Left eye - darker, mysterious
+            ctx.beginPath();
+            ctx.ellipse(cx - 28, 200, 8, 6, 0, 0, Math.PI * 2);
+            const dimEye = ctx.createRadialGradient(cx - 28, 200, 0, cx - 28, 200, 10);
+            dimEye.addColorStop(0, 'rgba(212, 175, 55, 0.6)');
+            dimEye.addColorStop(1, 'rgba(212, 175, 55, 0)');
+            ctx.fillStyle = dimEye;
+            ctx.fill();
+
+            // Hood gold trim - outer edge
+            ctx.beginPath();
+            ctx.moveTo(cx, 62);
+            ctx.bezierCurveTo(cx - 138, 82, cx - 178, 200, cx - 168, 320);
+            ctx.strokeStyle = '#d4af37';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(cx, 62);
+            ctx.bezierCurveTo(cx + 138, 82, cx + 178, 200, cx + 168, 320);
+            ctx.stroke();
+
+            // Inner trim glow
+            ctx.beginPath();
+            ctx.moveTo(cx, 65);
+            ctx.bezierCurveTo(cx - 130, 85, cx - 165, 190, cx - 158, 300);
+            ctx.strokeStyle = 'rgba(244, 207, 87, 0.6)';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(cx, 65);
+            ctx.bezierCurveTo(cx + 130, 85, cx + 165, 190, cx + 158, 300);
+            ctx.stroke();
+
+            // Glowing particles near the eye
+            for (let i = 0; i < 8; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const dist = 30 + Math.random() * 40;
+                const px = cx + 28 + Math.cos(angle) * dist;
+                const py = 200 + Math.sin(angle) * dist;
+                const pSize = 1 + Math.random() * 2;
+
+                ctx.beginPath();
+                ctx.arc(px, py, pSize, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 215, 0, ${0.3 + Math.random() * 0.5})`;
+                ctx.fill();
+            }
+
+            // Subtle light rays from glowing eye
+            ctx.save();
+            ctx.globalAlpha = 0.1;
+            for (let i = 0; i < 6; i++) {
+                const angle = (i / 6) * Math.PI * 2 + Math.random() * 0.3;
+                ctx.beginPath();
+                ctx.moveTo(cx + 28, 200);
+                ctx.lineTo(cx + 28 + Math.cos(angle) * 80, 200 + Math.sin(angle) * 80);
+                ctx.strokeStyle = '#ffd700';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+            }
+            ctx.restore();
+
+            // Vignette
+            const vignette = ctx.createRadialGradient(cx, cy, 100, cx, cy, 350);
+            vignette.addColorStop(0, 'rgba(0,0,0,0)');
+            vignette.addColorStop(1, 'rgba(0,0,0,0.7)');
+            ctx.fillStyle = vignette;
+            ctx.fillRect(0, 0, size, size);
+        }
+
+        function regenerate() {
+            draw();
+        }
+
+        function download() {
+            const link = document.createElement('a');
+            link.download = 'midas_hooded.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+
+        draw();
+    </script>
+</body>
+</html>

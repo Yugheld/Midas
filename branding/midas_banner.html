@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MIDAS Twitter Banner</title>
+    <style>
+        body {
+            background: #0a0a0a;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: white;
+            padding: 20px;
+        }
+        canvas {
+            box-shadow: 0 0 60px rgba(212, 175, 55, 0.3);
+            max-width: 100%;
+        }
+        h1 { color: #d4af37; margin-bottom: 20px; }
+        .buttons { margin-top: 20px; display: flex; gap: 10px; }
+        button {
+            background: transparent;
+            border: 2px solid #d4af37;
+            color: #d4af37;
+            padding: 12px 24px;
+            font-size: 14px;
+            cursor: pointer;
+            border-radius: 30px;
+            transition: all 0.3s;
+        }
+        button:hover {
+            background: #d4af37;
+            color: #0a0a0a;
+        }
+        .info { color: #666; margin-top: 10px; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <h1>MIDAS BANNER</h1>
+    <canvas id="canvas" width="1500" height="500"></canvas>
+    <div class="buttons">
+        <button onclick="regenerate()">Regenerate</button>
+        <button onclick="download()">Download PNG</button>
+    </div>
+    <p class="info">1500 x 500 - Twitter/X Banner Size</p>
+
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        const width = 1500;
+        const height = 500;
+
+        function draw() {
+            // Dark background with subtle gradient
+            const bgGrad = ctx.createLinearGradient(0, 0, width, height);
+            bgGrad.addColorStop(0, '#050505');
+            bgGrad.addColorStop(0.3, '#0a0808');
+            bgGrad.addColorStop(0.7, '#080a08');
+            bgGrad.addColorStop(1, '#050505');
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, width, height);
+
+            // Subtle grid pattern
+            ctx.strokeStyle = 'rgba(212, 175, 55, 0.03)';
+            ctx.lineWidth = 1;
+            for (let x = 0; x < width; x += 50) {
+                ctx.beginPath();
+                ctx.moveTo(x, 0);
+                ctx.lineTo(x, height);
+                ctx.stroke();
+            }
+            for (let y = 0; y < height; y += 50) {
+                ctx.beginPath();
+                ctx.moveTo(0, y);
+                ctx.lineTo(width, y);
+                ctx.stroke();
+            }
+
+            // Gold accent lines - left side
+            ctx.strokeStyle = 'rgba(212, 175, 55, 0.2)';
+            ctx.lineWidth = 1;
+            for (let i = 0; i < 5; i++) {
+                ctx.beginPath();
+                ctx.moveTo(50 + i * 15, 0);
+                ctx.lineTo(150 + i * 15, height);
+                ctx.stroke();
+            }
+
+            // Gold accent lines - right side
+            for (let i = 0; i < 5; i++) {
+                ctx.beginPath();
+                ctx.moveTo(width - 50 - i * 15, 0);
+                ctx.lineTo(width - 150 - i * 15, height);
+                ctx.stroke();
+            }
+
+            // Central glow
+            const centerGlow = ctx.createRadialGradient(width/2, height/2, 0, width/2, height/2, 400);
+            centerGlow.addColorStop(0, 'rgba(212, 175, 55, 0.15)');
+            centerGlow.addColorStop(0.5, 'rgba(212, 175, 55, 0.05)');
+            centerGlow.addColorStop(1, 'rgba(212, 175, 55, 0)');
+            ctx.fillStyle = centerGlow;
+            ctx.fillRect(0, 0, width, height);
+
+            // Floating particles throughout
+            for (let i = 0; i < 100; i++) {
+                const px = Math.random() * width;
+                const py = Math.random() * height;
+                const pSize = 0.5 + Math.random() * 2.5;
+                const alpha = 0.2 + Math.random() * 0.6;
+
+                ctx.beginPath();
+                ctx.arc(px, py, pSize, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(212, 175, 55, ${alpha})`;
+                ctx.fill();
+            }
+
+            // MIDAS text - large, centered
+            ctx.save();
+            ctx.font = 'bold 140px Arial';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+
+            // Text glow layers
+            ctx.shadowColor = '#d4af37';
+            ctx.shadowBlur = 60;
+            ctx.fillStyle = 'rgba(212, 175, 55, 0.3)';
+            ctx.fillText('MIDAS', width/2, height/2 - 30);
+
+            ctx.shadowBlur = 30;
+            ctx.fillStyle = 'rgba(212, 175, 55, 0.5)';
+            ctx.fillText('MIDAS', width/2, height/2 - 30);
+
+            // Main text with gradient
+            ctx.shadowBlur = 0;
+            const textGrad = ctx.createLinearGradient(width/2 - 250, 0, width/2 + 250, 0);
+            textGrad.addColorStop(0, '#b8960c');
+            textGrad.addColorStop(0.2, '#d4af37');
+            textGrad.addColorStop(0.5, '#f4e04d');
+            textGrad.addColorStop(0.8, '#d4af37');
+            textGrad.addColorStop(1, '#b8960c');
+            ctx.fillStyle = textGrad;
+            ctx.fillText('MIDAS', width/2, height/2 - 30);
+            ctx.restore();
+
+            // Subtitle
+            ctx.save();
+            ctx.font = '300 28px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillStyle = 'rgba(212, 175, 55, 0.8)';
+            ctx.letterSpacing = '10px';
+            ctx.fillText('$1K  →  $25K  IN  60  DAYS', width/2, height/2 + 60);
+            ctx.restore();
+
+            // Small tagline
+            ctx.save();
+            ctx.font = '18px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.4)';
+            ctx.fillText('POWERED BY CLAUDE', width/2, height/2 + 100);
+            ctx.restore();
+
+            // Left decorative element
+            drawDecorativeCorner(80, height/2, 1);
+
+            // Right decorative element
+            drawDecorativeCorner(width - 80, height/2, -1);
+
+            // Top edge accent
+            const topAccent = ctx.createLinearGradient(0, 0, width, 0);
+            topAccent.addColorStop(0, 'rgba(212, 175, 55, 0)');
+            topAccent.addColorStop(0.3, 'rgba(212, 175, 55, 0.5)');
+            topAccent.addColorStop(0.5, 'rgba(212, 175, 55, 0.8)');
+            topAccent.addColorStop(0.7, 'rgba(212, 175, 55, 0.5)');
+            topAccent.addColorStop(1, 'rgba(212, 175, 55, 0)');
+            ctx.fillStyle = topAccent;
+            ctx.fillRect(0, 0, width, 2);
+
+            // Bottom edge accent
+            ctx.fillStyle = topAccent;
+            ctx.fillRect(0, height - 2, width, 2);
+
+            // Corner brackets
+            drawCornerBracket(20, 20, 1, 1);
+            drawCornerBracket(width - 20, 20, -1, 1);
+            drawCornerBracket(20, height - 20, 1, -1);
+            drawCornerBracket(width - 20, height - 20, -1, -1);
+
+            // Scanlines for texture
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.15)';
+            for (let y = 0; y < height; y += 3) {
+                ctx.fillRect(0, y, width, 1);
+            }
+        }
+
+        function drawDecorativeCorner(x, y, dir) {
+            ctx.save();
+            ctx.strokeStyle = '#d4af37';
+            ctx.lineWidth = 2;
+
+            // Vertical line
+            ctx.beginPath();
+            ctx.moveTo(x, y - 80);
+            ctx.lineTo(x, y + 80);
+            ctx.stroke();
+
+            // Diamond
+            ctx.beginPath();
+            ctx.moveTo(x, y - 15);
+            ctx.lineTo(x + 10 * dir, y);
+            ctx.lineTo(x, y + 15);
+            ctx.lineTo(x - 10 * dir, y);
+            ctx.closePath();
+            ctx.fillStyle = '#d4af37';
+            ctx.fill();
+
+            // Horizontal lines
+            ctx.strokeStyle = 'rgba(212, 175, 55, 0.5)';
+            ctx.beginPath();
+            ctx.moveTo(x, y - 40);
+            ctx.lineTo(x + 30 * dir, y - 40);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(x, y + 40);
+            ctx.lineTo(x + 30 * dir, y + 40);
+            ctx.stroke();
+
+            ctx.restore();
+        }
+
+        function drawCornerBracket(x, y, dirX, dirY) {
+            ctx.strokeStyle = '#d4af37';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(x, y + 25 * dirY);
+            ctx.lineTo(x, y);
+            ctx.lineTo(x + 25 * dirX, y);
+            ctx.stroke();
+        }
+
+        function regenerate() { draw(); }
+
+        function download() {
+            const link = document.createElement('a');
+            link.download = 'midas_banner.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+
+        draw();
+    </script>
+</body>
+</html>

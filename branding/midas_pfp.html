@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MIDAS PFP Generator</title>
+    <style>
+        body {
+            background: #1a1a2e;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: white;
+        }
+        canvas {
+            border: 4px solid #d4af37;
+            border-radius: 12px;
+            image-rendering: pixelated;
+        }
+        .instructions {
+            margin-top: 20px;
+            color: #888;
+        }
+        h1 {
+            color: #d4af37;
+            margin-bottom: 20px;
+        }
+        .buttons {
+            margin-top: 20px;
+            display: flex;
+            gap: 10px;
+        }
+        button {
+            background: #d4af37;
+            color: #1a1a2e;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 8px;
+        }
+        button:hover {
+            background: #f4cf57;
+        }
+    </style>
+</head>
+<body>
+    <h1>MIDAS PFP</h1>
+    <canvas id="canvas" width="400" height="400"></canvas>
+    <div class="buttons">
+        <button onclick="regenerate()">Regenerate</button>
+        <button onclick="download()">Download PNG</button>
+    </div>
+    <p class="instructions">Right-click the image to save, or click Download PNG</p>
+
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        const size = 400;
+        const pixelSize = 10; // 40x40 pixel art scaled up
+
+        // Color palette - golden/warm theme
+        const colors = {
+            gold: '#d4af37',
+            darkGold: '#b8960c',
+            lightGold: '#f4cf57',
+            white: '#ffffff',
+            black: '#1a1a2e',
+            skin: '#ffdbac',
+            darkSkin: '#e8c090',
+            crown: '#ffd700',
+            crownDark: '#daa520',
+            eyes: '#2d2d2d',
+            bg: '#16213e',
+            bgLight: '#1f3460',
+            sparkle: '#fff9e6'
+        };
+
+        function drawPixel(x, y, color) {
+            ctx.fillStyle = color;
+            ctx.fillRect(x * pixelSize, y * pixelSize, pixelSize, pixelSize);
+        }
+
+        function draw() {
+            // Background - gradient effect with pixels
+            for (let y = 0; y < 40; y++) {
+                for (let x = 0; x < 40; x++) {
+                    const distFromCenter = Math.sqrt(Math.pow(x - 20, 2) + Math.pow(y - 22, 2));
+                    if (distFromCenter < 12 + Math.random() * 3) {
+                        drawPixel(x, y, colors.bgLight);
+                    } else {
+                        drawPixel(x, y, colors.bg);
+                    }
+                }
+            }
+
+            // Sparkles in background
+            for (let i = 0; i < 15; i++) {
+                const x = Math.floor(Math.random() * 40);
+                const y = Math.floor(Math.random() * 40);
+                if (Math.random() > 0.5) {
+                    drawPixel(x, y, colors.sparkle);
+                }
+            }
+
+            // Head/face outline (golden glow effect)
+            const headGlow = [
+                [17, 10], [18, 10], [19, 10], [20, 10], [21, 10], [22, 10],
+                [15, 11], [16, 11], [23, 11], [24, 11],
+                [14, 12], [25, 12],
+                [13, 13], [26, 13],
+                [13, 14], [26, 14],
+                [13, 15], [26, 15],
+                [13, 16], [26, 16],
+                [13, 17], [26, 17],
+                [14, 18], [25, 18],
+                [15, 19], [24, 19],
+            ];
+            headGlow.forEach(([x, y]) => drawPixel(x, y, colors.darkGold));
+
+            // Face fill
+            for (let y = 11; y < 28; y++) {
+                for (let x = 15; x < 25; x++) {
+                    const distFromCenter = Math.sqrt(Math.pow(x - 20, 2) + Math.pow(y - 18, 2));
+                    if (distFromCenter < 6) {
+                        drawPixel(x, y, colors.skin);
+                    }
+                }
+            }
+
+            // Face shape - more defined
+            const face = [
+                // Main face area
+                [17, 12], [18, 12], [19, 12], [20, 12], [21, 12], [22, 12],
+                [16, 13], [17, 13], [18, 13], [19, 13], [20, 13], [21, 13], [22, 13], [23, 13],
+                [15, 14], [16, 14], [17, 14], [18, 14], [19, 14], [20, 14], [21, 14], [22, 14], [23, 14], [24, 14],
+                [15, 15], [16, 15], [17, 15], [18, 15], [19, 15], [20, 15], [21, 15], [22, 15], [23, 15], [24, 15],
+                [15, 16], [16, 16], [17, 16], [18, 16], [19, 16], [20, 16], [21, 16], [22, 16], [23, 16], [24, 16],
+                [15, 17], [16, 17], [17, 17], [18, 17], [19, 17], [20, 17], [21, 17], [22, 17], [23, 17], [24, 17],
+                [15, 18], [16, 18], [17, 18], [18, 18], [19, 18], [20, 18], [21, 18], [22, 18], [23, 18], [24, 18],
+                [16, 19], [17, 19], [18, 19], [19, 19], [20, 19], [21, 19], [22, 19], [23, 19],
+                [16, 20], [17, 20], [18, 20], [19, 20], [20, 20], [21, 20], [22, 20], [23, 20],
+                [17, 21], [18, 21], [19, 21], [20, 21], [21, 21], [22, 21],
+                [18, 22], [19, 22], [20, 22], [21, 22],
+            ];
+            face.forEach(([x, y]) => drawPixel(x, y, colors.skin));
+
+            // Shading on face
+            const faceShade = [
+                [15, 16], [15, 17], [15, 18],
+                [24, 16], [24, 17], [24, 18],
+                [16, 20], [23, 20],
+            ];
+            faceShade.forEach(([x, y]) => drawPixel(x, y, colors.darkSkin));
+
+            // Eyes - confident look
+            const eyes = [
+                [17, 15], [18, 15], // left eye
+                [21, 15], [22, 15], // right eye
+            ];
+            eyes.forEach(([x, y]) => drawPixel(x, y, colors.eyes));
+
+            // Eye shine
+            drawPixel(17, 15, colors.white);
+            drawPixel(21, 15, colors.white);
+
+            // Eyebrows - determined expression
+            const eyebrows = [
+                [16, 14], [17, 14], [18, 14],
+                [21, 14], [22, 14], [23, 14],
+            ];
+            eyebrows.forEach(([x, y]) => drawPixel(x, y, colors.darkGold));
+
+            // Smirk/confident smile
+            const smile = [
+                [18, 19], [19, 19], [20, 19], [21, 19],
+                [17, 18], [22, 18],
+            ];
+            smile.forEach(([x, y]) => drawPixel(x, y, colors.darkSkin));
+
+            // Crown - the Midas crown!
+            const crown = [
+                // Base
+                [14, 11], [15, 11], [16, 11], [17, 11], [18, 11], [19, 11], [20, 11], [21, 11], [22, 11], [23, 11], [24, 11], [25, 11],
+                [14, 10], [15, 10], [16, 10], [17, 10], [18, 10], [19, 10], [20, 10], [21, 10], [22, 10], [23, 10], [24, 10], [25, 10],
+                // Points
+                [14, 9], [15, 9], [16, 8], [16, 9],
+                [19, 7], [19, 8], [19, 9], [20, 7], [20, 8], [20, 9],
+                [23, 8], [23, 9], [24, 9], [25, 9],
+                // Top points
+                [16, 7],
+                [19, 6], [20, 6],
+                [23, 7],
+            ];
+            crown.forEach(([x, y]) => drawPixel(x, y, colors.crown));
+
+            // Crown shading
+            const crownShade = [
+                [14, 11], [15, 11], [24, 11], [25, 11],
+                [14, 10], [25, 10],
+            ];
+            crownShade.forEach(([x, y]) => drawPixel(x, y, colors.crownDark));
+
+            // Crown jewels/details
+            const jewels = [
+                [17, 10], [20, 9], [22, 10],
+            ];
+            jewels.forEach(([x, y]) => drawPixel(x, y, colors.lightGold));
+
+            // Neck/shoulders hint with golden touch
+            const shoulders = [
+                [16, 23], [17, 23], [18, 23], [19, 23], [20, 23], [21, 23], [22, 23], [23, 23],
+                [14, 24], [15, 24], [16, 24], [17, 24], [18, 24], [19, 24], [20, 24], [21, 24], [22, 24], [23, 24], [24, 24], [25, 24],
+                [12, 25], [13, 25], [14, 25], [15, 25], [16, 25], [17, 25], [18, 25], [19, 25], [20, 25], [21, 25], [22, 25], [23, 25], [24, 25], [25, 25], [26, 25], [27, 25],
+                [11, 26], [12, 26], [13, 26], [14, 26], [15, 26], [16, 26], [17, 26], [18, 26], [19, 26], [20, 26], [21, 26], [22, 26], [23, 26], [24, 26], [25, 26], [26, 26], [27, 26], [28, 26],
+            ];
+            shoulders.forEach(([x, y]) => drawPixel(x, y, colors.gold));
+
+            // Shoulder shading
+            const shoulderShade = [
+                [14, 24], [15, 24], [24, 24], [25, 24],
+                [12, 25], [13, 25], [26, 25], [27, 25],
+                [11, 26], [12, 26], [27, 26], [28, 26],
+            ];
+            shoulderShade.forEach(([x, y]) => drawPixel(x, y, colors.darkGold));
+
+            // Golden aura/glow particles
+            const auraPositions = [
+                [10, 8], [29, 9], [8, 15], [31, 14], [9, 22], [30, 21],
+                [12, 6], [27, 7], [7, 18], [32, 17],
+            ];
+            auraPositions.forEach(([x, y]) => {
+                if (Math.random() > 0.3) {
+                    drawPixel(x, y, colors.lightGold);
+                }
+            });
+
+            // $ symbols floating (the money maker!)
+            drawDollarSign(6, 10, colors.gold);
+            drawDollarSign(32, 12, colors.gold);
+            drawDollarSign(8, 28, colors.lightGold);
+            drawDollarSign(30, 26, colors.lightGold);
+        }
+
+        function drawDollarSign(startX, startY, color) {
+            const dollarPixels = [
+                [1, 0], // top of line
+                [0, 1], [1, 1], [2, 1],
+                [0, 2],
+                [0, 3], [1, 3], [2, 3],
+                [2, 4],
+                [0, 5], [1, 5], [2, 5],
+                [1, 6], // bottom of line
+            ];
+            dollarPixels.forEach(([dx, dy]) => {
+                drawPixel(startX + dx, startY + dy, color);
+            });
+        }
+
+        function regenerate() {
+            draw();
+        }
+
+        function download() {
+            const link = document.createElement('a');
+            link.download = 'midas_pfp.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+
+        // Initial draw
+        draw();
+    </script>
+</body>
+</html>

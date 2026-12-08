@@ -1,0 +1,9 @@
+# MIDAS Updates
+# Add notes here between conversations. They'll be shared with Midas & Claude.
+# Delete old updates after they've been discussed.
+#
+# Example:
+# - Sold first product for $50
+# - Got 10 new followers on Twitter
+# - Spent $20 on domain name
+

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MIDAS PFP - Bold</title>
+    <style>
+        body {
+            background: #111;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: white;
+        }
+        canvas {
+            border-radius: 16px;
+            box-shadow: 0 0 60px rgba(212, 175, 55, 0.4);
+        }
+        h1 { color: #d4af37; margin-bottom: 20px; }
+        .buttons { margin-top: 20px; display: flex; gap: 10px; }
+        button {
+            background: linear-gradient(135deg, #d4af37, #b8960c);
+            color: #111;
+            border: none;
+            padding: 12px 24px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 8px;
+        }
+        button:hover { transform: scale(1.05); }
+    </style>
+</head>
+<body>
+    <h1>MIDAS</h1>
+    <canvas id="canvas" width="500" height="500"></canvas>
+    <div class="buttons">
+        <button onclick="regenerate()">Regenerate</button>
+        <button onclick="download()">Download PNG</button>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        const size = 500;
+        const cx = size / 2;
+        const cy = size / 2;
+
+        function draw() {
+            // Solid dark purple background
+            ctx.fillStyle = '#1a0a2e';
+            ctx.fillRect(0, 0, size, size);
+
+            // Gold radial glow
+            const glow = ctx.createRadialGradient(cx, cy, 50, cx, cy, 300);
+            glow.addColorStop(0, 'rgba(212, 175, 55, 0.3)');
+            glow.addColorStop(0.5, 'rgba(212, 175, 55, 0.1)');
+            glow.addColorStop(1, 'rgba(212, 175, 55, 0)');
+            ctx.fillStyle = glow;
+            ctx.fillRect(0, 0, size, size);
+
+            // Floating particles
+            for (let i = 0; i < 30; i++) {
+                ctx.beginPath();
+                ctx.arc(
+                    Math.random() * size,
+                    Math.random() * size,
+                    1 + Math.random() * 3,
+                    0, Math.PI * 2
+                );
+                ctx.fillStyle = `rgba(255, 215, 0, ${0.3 + Math.random() * 0.5})`;
+                ctx.fill();
+            }
+
+            // --- CHARACTER ---
+
+            // Shoulders/body base - gold armor style
+            ctx.beginPath();
+            ctx.moveTo(100, 500);
+            ctx.lineTo(120, 400);
+            ctx.bezierCurveTo(140, 360, 180, 340, cx, 330);
+            ctx.bezierCurveTo(320, 340, 360, 360, 380, 400);
+            ctx.lineTo(400, 500);
+            ctx.closePath();
+
+            const armorGrad = ctx.createLinearGradient(100, 330, 400, 500);
+            armorGrad.addColorStop(0, '#d4af37');
+            armorGrad.addColorStop(0.5, '#f4d03f');
+            armorGrad.addColorStop(1, '#b8860b');
+            ctx.fillStyle = armorGrad;
+            ctx.fill();
+
+            // Armor detail lines
+            ctx.strokeStyle = '#8b6914';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(cx, 340);
+            ctx.lineTo(cx, 500);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(180, 380);
+            ctx.lineTo(160, 500);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(320, 380);
+            ctx.lineTo(340, 500);
+            ctx.stroke();
+
+            // Neck
+            ctx.beginPath();
+            ctx.moveTo(200, 340);
+            ctx.lineTo(210, 290);
+            ctx.lineTo(290, 290);
+            ctx.lineTo(300, 340);
+            ctx.closePath();
+            ctx.fillStyle = '#2a1a0a';
+            ctx.fill();
+
+            // Head shape
+            ctx.beginPath();
+            ctx.ellipse(cx, 200, 90, 110, 0, 0, Math.PI * 2);
+            ctx.fillStyle = '#1a0f05';
+            ctx.fill();
+
+            // Face - lighter skin tone, clearly visible
+            ctx.beginPath();
+            ctx.ellipse(cx, 210, 70, 85, 0, 0, Math.PI * 2);
+            const faceGrad = ctx.createRadialGradient(cx, 190, 0, cx, 210, 90);
+            faceGrad.addColorStop(0, '#d4a574');
+            faceGrad.addColorStop(0.7, '#c49464');
+            faceGrad.addColorStop(1, '#a07850');
+            ctx.fillStyle = faceGrad;
+            ctx.fill();
+
+            // Golden crown
+            ctx.beginPath();
+            ctx.moveTo(160, 140);
+            ctx.lineTo(170, 80);
+            ctx.lineTo(200, 110);
+            ctx.lineTo(220, 60);
+            ctx.lineTo(cx, 100);
+            ctx.lineTo(280, 60);
+            ctx.lineTo(300, 110);
+            ctx.lineTo(330, 80);
+            ctx.lineTo(340, 140);
+            ctx.closePath();
+
+            const crownGrad = ctx.createLinearGradient(160, 60, 340, 140);
+            crownGrad.addColorStop(0, '#f4d03f');
+            crownGrad.addColorStop(0.3, '#d4af37');
+            crownGrad.addColorStop(0.6, '#f4d03f');
+            crownGrad.addColorStop(1, '#b8860b');
+            ctx.fillStyle = crownGrad;
+            ctx.fill();
+
+            // Crown outline
+            ctx.strokeStyle = '#8b6914';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            // Crown jewels
+            const jewels = [[cx, 85], [200, 95], [300, 95]];
+            jewels.forEach(([x, y]) => {
+                ctx.beginPath();
+                ctx.arc(x, y, 8, 0, Math.PI * 2);
+                ctx.fillStyle = '#ff4444';
+                ctx.fill();
+                ctx.beginPath();
+                ctx.arc(x - 2, y - 2, 3, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(255,255,255,0.5)';
+                ctx.fill();
+            });
+
+            // Crown base band
+            ctx.beginPath();
+            ctx.moveTo(160, 140);
+            ctx.lineTo(160, 155);
+            ctx.bezierCurveTo(200, 165, 300, 165, 340, 155);
+            ctx.lineTo(340, 140);
+            ctx.fillStyle = '#d4af37';
+            ctx.fill();
+
+            // Eyes
+            // Left eye
+            ctx.beginPath();
+            ctx.ellipse(210, 200, 18, 12, 0, 0, Math.PI * 2);
+            ctx.fillStyle = '#fff';
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(212, 200, 8, 0, Math.PI * 2);
+            ctx.fillStyle = '#1a0a00';
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(214, 198, 3, 0, Math.PI * 2);
+            ctx.fillStyle = '#fff';
+            ctx.fill();
+
+            // Right eye - glowing gold
+            ctx.beginPath();
+            ctx.ellipse(290, 200, 18, 12, 0, 0, Math.PI * 2);
+            ctx.fillStyle = '#fff';
+            ctx.fill();
+
+            // Gold iris with glow
+            const eyeGlow = ctx.createRadialGradient(290, 200, 0, 290, 200, 20);
+            eyeGlow.addColorStop(0, '#ffd700');
+            eyeGlow.addColorStop(0.5, '#d4af37');
+            eyeGlow.addColorStop(1, 'rgba(212, 175, 55, 0)');
+            ctx.beginPath();
+            ctx.arc(290, 200, 20, 0, Math.PI * 2);
+            ctx.fillStyle = eyeGlow;
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.arc(290, 200, 8, 0, Math.PI * 2);
+            ctx.fillStyle = '#ffd700';
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(292, 198, 3, 0, Math.PI * 2);
+            ctx.fillStyle = '#fff';
+            ctx.fill();
+
+            // Eyebrows - confident expression
+            ctx.strokeStyle = '#3d2a1a';
+            ctx.lineWidth = 5;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(185, 175);
+            ctx.lineTo(235, 180);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(265, 180);
+            ctx.lineTo(315, 175);
+            ctx.stroke();
+
+            // Nose
+            ctx.beginPath();
+            ctx.moveTo(cx, 210);
+            ctx.lineTo(cx - 8, 250);
+            ctx.lineTo(cx + 8, 250);
+            ctx.strokeStyle = '#8b6b4a';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            // Confident smirk
+            ctx.beginPath();
+            ctx.moveTo(210, 275);
+            ctx.bezierCurveTo(230, 290, 270, 290, 295, 270);
+            ctx.strokeStyle = '#6b4a3a';
+            ctx.lineWidth = 4;
+            ctx.lineCap = 'round';
+            ctx.stroke();
+
+            // Cheek highlight
+            ctx.beginPath();
+            ctx.ellipse(170, 230, 15, 10, 0, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(255, 200, 150, 0.3)';
+            ctx.fill();
+
+            // Hair/shadow on forehead
+            ctx.beginPath();
+            ctx.moveTo(180, 155);
+            ctx.bezierCurveTo(200, 150, 300, 150, 320, 155);
+            ctx.bezierCurveTo(310, 165, 190, 165, 180, 155);
+            ctx.fillStyle = '#1a0f05';
+            ctx.fill();
+
+            // Sparkle effects
+            drawSparkle(150, 120, 15);
+            drawSparkle(350, 150, 12);
+            drawSparkle(380, 300, 10);
+            drawSparkle(120, 350, 10);
+
+            // Vignette
+            const vignette = ctx.createRadialGradient(cx, cy, 150, cx, cy, 350);
+            vignette.addColorStop(0, 'rgba(0,0,0,0)');
+            vignette.addColorStop(1, 'rgba(0,0,0,0.5)');
+            ctx.fillStyle = vignette;
+            ctx.fillRect(0, 0, size, size);
+        }
+
+        function drawSparkle(x, y, size) {
+            ctx.strokeStyle = '#ffd700';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(x - size, y);
+            ctx.lineTo(x + size, y);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(x, y - size);
+            ctx.lineTo(x, y + size);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(x - size*0.6, y - size*0.6);
+            ctx.lineTo(x + size*0.6, y + size*0.6);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(x + size*0.6, y - size*0.6);
+            ctx.lineTo(x - size*0.6, y + size*0.6);
+            ctx.stroke();
+        }
+
+        function regenerate() { draw(); }
+
+        function download() {
+            const link = document.createElement('a');
+            link.download = 'midas_bold.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+
+        draw();
+    </script>
+</body>
+</html>
